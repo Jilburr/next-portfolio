@@ -8,6 +8,7 @@ export type Intro = {
   name: string;
   shortName: string;
   tagline: string;
+  heroStrings: string[];
   linkedin: string;
   body: string;
 };
@@ -15,9 +16,6 @@ export type Intro = {
 export type Experience = {
   order: number;
   label: string;
-  period: string;
-  title: string;
-  company: string;
   body: string;
 };
 
@@ -27,10 +25,15 @@ export type Project = {
   url: string;
 };
 
+export type Skill = {
+  name: string;
+  level: number;
+};
+
 export type SkillGroup = {
   order: number;
   title: string;
-  items: string[];
+  items: Skill[];
 };
 
 /** Read every .md file in a content subdirectory, parsed with frontmatter. */
