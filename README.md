@@ -2,7 +2,7 @@
 
 A personal portfolio site, a fresh recreation of [jilbert.nl](https://www.jilbert.nl) built with **Next.js (App Router)**, **TypeScript** and **Tailwind CSS v4**.
 
-It mirrors the original's look and feel: yellow `#fefc52` canvas, black bold type, a **typed.js** typewriter hero, a period timeline, big numbered project links with a hover underline-wipe, and skill **progress bars**.
+It mirrors the original's and used Claude as well to refactor the old website into a plain, CMS free, next website.
 
 All page content lives in Markdown files under [`content/`](./content) — edit those to update the site, no code changes needed.
 
@@ -58,19 +58,4 @@ npm run dev      # http://localhost:3000
 ```bash
 npm run build
 npm start
-```
-
-## Deploy to Vercel
-
-This is a standard Next.js app and needs no special configuration.
-
-1. Push this repo to GitHub/GitLab/Bitbucket.
-2. Import it at [vercel.com/new](https://vercel.com/new).
-3. Vercel auto-detects Next.js — accept the defaults and deploy.
-
-Or from the CLI:
-
-```bash
-npm i -g vercel
-vercel
 ```
