@@ -28,14 +28,23 @@ The page is composed from small, focused components in [`components/`](./compone
 | Component | Responsibility |
 |---|---|
 | `site-header` | The "Jilbert" logo / home link |
-| `hero` | **Client** component — drives the typed.js typewriter |
-| `experience-timeline` | Period labels + rules |
-| `projects` → `project-item` | Numbered project links (hover underline + arrow) |
-| `skills-section` → `skill-bar` | A skill group and its individual progress bars |
+| `hero` | **Client** — drives the typed.js typewriter + entrance fade |
+| `experience-timeline` | Vertical connecting line, dots, period labels + descriptions |
+| `projects` → `project-item` | Numbered project links (hover underline-wipe + arrow + slide) |
+| `skills-section` → `skill-bar` | **Client** — single-column progress bars that fill on scroll-in |
 | `site-footer` | LinkedIn link |
+| `reveal` | **Client** — fade/slide children in when they enter the viewport |
 | `icons/arrow-up-right` | The Phosphor arrow icon used on project links |
 
-`app/page.tsx` is a server component: it loads the markdown at build time and composes these. Only `hero` is a client component (it needs the browser for the typing animation), keeping the rest static.
+`app/page.tsx` is a server component: it loads the markdown at build time and composes these. Only the interactive pieces (`hero`, `skill-bar`, `reveal`) are client components; everything else stays static.
+
+## Motion & accessibility
+
+- Sections and list items fade/slide in as they scroll into view (`reveal`).
+- Skill bars animate from 0 to their `level` the first time they're visible.
+- All of it respects `prefers-reduced-motion` (animations are skipped) and
+  degrades gracefully without JavaScript via a `<noscript>` fallback in the
+  layout, so content is never hidden.
 
 ## Develop
 

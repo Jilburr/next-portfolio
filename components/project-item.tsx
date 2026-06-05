@@ -18,7 +18,7 @@ export function ProjectItem({
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex w-fit items-center gap-3"
+          className="group inline-flex w-fit items-center gap-3 transition-transform duration-300 ease-out hover:translate-x-2"
         >
           <h3 className="hover-underline text-[3rem] font-bold leading-[1.1] lg:text-[5rem]">
             {project.name}

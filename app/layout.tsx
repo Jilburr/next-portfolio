@@ -21,6 +21,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <noscript>
+          {/* Without JS the scroll/fill animations can't run — force everything visible. */}
+          <style>{`.reveal{opacity:1!important;transform:none!important}.skill-fill{transition:none!important}.hero-spacer{visibility:visible!important}`}</style>
+        </noscript>
+      </head>
       <body>{children}</body>
     </html>
   );
