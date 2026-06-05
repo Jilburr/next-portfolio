@@ -17,9 +17,14 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
               aria-hidden="true"
               className="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-foreground bg-background transition-colors duration-300 group-hover:bg-foreground"
             />
-            <h3 className="text-xl font-bold uppercase leading-tight tracking-tight">
+            <span className="block text-sm font-bold uppercase tracking-widest">
               {item.label}
-            </h3>
+            </span>
+            {item.company ? (
+              <h3 className="mt-1 text-2xl font-bold leading-tight tracking-tight">
+                {item.company}
+              </h3>
+            ) : null}
             {item.body
               ? item.body.split(/\n{2,}/).map((paragraph, p) => (
                   <p
