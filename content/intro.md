@@ -1,10 +1,10 @@
 ---
 name: Jilbert Ebrahimi
 shortName: Jilbert
-tagline: Frontend developer making webshops at Code.
+tagline: Frontend Engineer at BridgeFund.
 heroStrings:
-  - Frontend developer making webshops at Code.
+  - Frontend Engineer at BridgeFund.
 linkedin: https://www.linkedin.com/in/jilbert/
 ---
 
-Frontend developer making webshops at Code.
+Frontend Engineer at BridgeFund.
