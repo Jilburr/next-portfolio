@@ -9,10 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.0.0",
+    "gray-matter": "4.0.3",
     "next": "15.5.19",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "gray-matter": "4.0.3",
     "typed.js": "2.1.0"
   },
   "devDependencies": {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { getIntro } from "@/lib/content";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const intro = getIntro();
 
@@ -27,7 +28,10 @@ export default function RootLayout({
           <style>{`.reveal{opacity:1!important;transform:none!important}.skill-fill{transition:none!important}.hero-spacer{visibility:visible!important}`}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SpeedInsights />
+      </body>
     </html>
   );
 }
