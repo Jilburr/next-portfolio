@@ -16,6 +16,7 @@ export type Intro = {
 export type Experience = {
   order: number;
   label: string;
+  company?: string;
   body: string;
 };
 

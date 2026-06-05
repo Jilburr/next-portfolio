@@ -20,11 +20,16 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
             <h3 className="text-xl font-bold uppercase leading-tight tracking-tight">
               {item.label}
             </h3>
-            {item.body ? (
-              <p className="mt-2 max-w-xl text-lg font-light leading-relaxed">
-                {item.body}
-              </p>
-            ) : null}
+            {item.body
+              ? item.body.split(/\n{2,}/).map((paragraph, p) => (
+                  <p
+                    key={p}
+                    className="mt-3 max-w-2xl text-lg font-light leading-relaxed first:mt-2"
+                  >
+                    {paragraph}
+                  </p>
+                ))
+              : null}
           </Reveal>
         ))}
       </ol>
