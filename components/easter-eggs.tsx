@@ -115,7 +115,7 @@ export function EasterEggs() {
 
 function throwParty() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  toast("🎉 Konami unlocked — party mode!");
+  toast("🎉 Konami unlocked. Party mode!");
   if (reduce) return;
 
   document.body.classList.add("party-mode");

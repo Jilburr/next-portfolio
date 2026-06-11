@@ -37,8 +37,9 @@ export function Cursor() {
       y = e.clientY;
       dot.style.opacity = "1";
       ring.style.opacity = "1";
-      const target = e.target as Element | null;
-      hovering = !!target?.closest("a, button, [data-cursor-grow]");
+      hovering =
+        e.target instanceof Element &&
+        !!e.target.closest("a, button, [data-cursor-grow]");
     };
 
     const tick = () => {

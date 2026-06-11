@@ -7,7 +7,7 @@ import { toast } from "./easter-eggs";
 const MILESTONES: Record<number, string> = {
   3: "Easy on the logo, it's doing its best",
   6: "Six clicks. Impressive dedication.",
-  10: "OK you win — you found the click egg 🏆",
+  10: "OK you win. You found the click egg 🏆",
 };
 
 export function SiteHeader({ name }: { name: string }) {

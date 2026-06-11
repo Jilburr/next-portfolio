@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Typed from "typed.js";
+import { HeroField } from "./hero-field";
 
 type Props = {
   /** Phrases to type. The first is also rendered (invisibly) as a spacer to reserve height. */
@@ -40,16 +41,19 @@ export function Hero({ strings }: Props) {
         mounted ? "opacity-100" : "opacity-0"
       }`}
     >
+      {/* Interactive dot field behind everything */}
+      <HeroField />
+
       {/* Availability badge */}
-      <p className="mb-8 flex items-center gap-3 text-sm font-bold uppercase tracking-widest">
+      <p className="relative z-10 mb-8 flex items-center gap-3 text-sm font-bold uppercase tracking-widest">
         <span className="relative inline-block h-2.5 w-2.5">
           <span className="ping-dot absolute inset-0 rounded-full" />
           <span className="absolute inset-0 rounded-full bg-foreground" />
         </span>
-        Currently building at BridgeFund — Amsterdam
+        Currently building at BridgeFund, Amsterdam
       </p>
 
-      <div className="relative">
+      <div className="relative z-10">
         {/* Typed text, absolutely positioned over the spacer */}
         <h2 className={`absolute inset-0 ${HERO_CLASSES}`}>
           <span ref={el} aria-live="polite" />
@@ -68,7 +72,7 @@ export function Hero({ strings }: Props) {
       <a
         href="#journey"
         aria-label="Scroll to the journey section"
-        className="float-y mt-14 inline-flex w-fit items-center gap-2 text-sm font-bold uppercase tracking-widest"
+        className="float-y relative z-10 mt-14 inline-flex w-fit items-center gap-2 text-sm font-bold uppercase tracking-widest"
       >
         Scroll
         <svg

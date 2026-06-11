@@ -7,10 +7,10 @@ import { Analytics } from "@vercel/analytics/next";
 const intro = getIntro();
 
 export const metadata: Metadata = {
-  title: `${intro.name} — Frontend Developer`,
+  title: `${intro.name} · Frontend Engineer`,
   description: intro.tagline,
   openGraph: {
-    title: `${intro.name} — Frontend Developer`,
+    title: `${intro.name} · Frontend Engineer`,
     description: intro.tagline,
     type: "website",
   },
