@@ -1,80 +1,133 @@
-import type { SkillGroup } from "@/lib/content";
+import type { Skill, SkillGroup } from "@/lib/content";
 import { Reveal } from "./reveal";
-import { SkillDots } from "./skill-dots";
-import { TiltCard } from "./tilt-card";
 
 /**
- * All skill groups as tilting cards: the two short "life" groups side by
- * side, then the developer group full-width with its skills split into
- * named categories.
+ * Skills & confessions, in two acts:
+ * - "Being a developer" is a pill cloud. Fill style encodes proficiency
+ *   (solid = daily driver, outline = comfortable, dashed = tinkering).
+ * - The two life groups form a school report card with stamped letter
+ *   grades derived from their level.
  */
 export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
   const [adult, social, developer] = groups;
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <FlatCard group={adult} delay={0} />
-      <FlatCard group={social} delay={120} />
-      <div className="md:col-span-2">
-        <CategoryCard group={developer} delay={200} />
+    <div>
+      <DeveloperCloud group={developer} />
+
+      <div aria-hidden="true" className="my-14 h-px w-full bg-foreground/20" />
+
+      <div className="grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
+        <ReportCard group={adult} delay={0} />
+        <ReportCard group={social} delay={120} />
       </div>
+      <Reveal delay={200}>
+        <p className="mt-8 text-sm font-light opacity-60">
+          Self-graded. The cat was consulted.
+        </p>
+      </Reveal>
     </div>
   );
 }
 
-function CardShell({
-  title,
-  delay,
-  children,
-}: {
-  title: string;
-  delay: number;
-  children: React.ReactNode;
-}) {
+/* ---------------- Being a developer: pill cloud ---------------- */
+
+function Pill({ skill }: { skill: Skill }) {
+  const solid = skill.level >= 85;
+  const dashed = skill.level < 65;
   return (
-    <Reveal delay={delay} className="h-full">
-      <TiltCard className="h-full">
-        <h3 className="mb-5 text-2xl font-bold tracking-tight md:text-3xl">
-          {title}
-        </h3>
-        {children}
-      </TiltCard>
+    <span
+      data-cursor-grow
+      className={`inline-block cursor-default rounded-full border-2 border-foreground px-4 py-1.5 text-base font-bold transition-all duration-200 hover:-translate-y-1 hover:-rotate-2 md:text-lg ${
+        solid
+          ? "bg-foreground text-background hover:bg-background hover:text-foreground"
+          : `${dashed ? "border-dashed" : ""} hover:bg-foreground hover:text-background`
+      }`}
+    >
+      {skill.name}
+    </span>
+  );
+}
+
+function DeveloperCloud({ group }: { group: SkillGroup }) {
+  const categories = group.categories ?? [];
+  return (
+    <Reveal>
+      <h3 className="mb-8 text-2xl font-bold tracking-tight md:text-3xl">
+        {group.title}
+      </h3>
+      <div className="flex flex-col gap-7">
+        {categories.map((category, c) => (
+          <Reveal key={category.name} delay={c * 100}>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:gap-6">
+              <span className="w-44 shrink-0 text-xs font-bold uppercase tracking-widest opacity-50">
+                {category.name}
+              </span>
+              <span className="flex flex-wrap gap-2.5">
+                {category.items.map((skill) => (
+                  <Pill key={skill.name} skill={skill} />
+                ))}
+              </span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-7 text-sm font-light opacity-60">
+        Solid: daily driver. Outline: comfortable. Dashed: happily tinkering.
+      </p>
     </Reveal>
   );
 }
 
-/** A simple group: one stacked list of dot-rated skills. */
-function FlatCard({ group, delay }: { group: SkillGroup; delay: number }) {
-  return (
-    <CardShell title={group.title} delay={delay}>
-      <div>
-        {(group.items ?? []).map((skill) => (
-          <SkillDots key={skill.name} skill={skill} />
-        ))}
-      </div>
-    </CardShell>
-  );
+/* ---------------- Life skills: the report card ---------------- */
+
+function gradeFor(level: number): string {
+  if (level >= 100) return "A+";
+  if (level >= 93) return "A";
+  if (level >= 88) return "A-";
+  if (level >= 83) return "B+";
+  if (level >= 78) return "B";
+  if (level >= 73) return "B-";
+  if (level >= 68) return "C+";
+  if (level >= 60) return "C";
+  if (level >= 50) return "C-";
+  if (level >= 40) return "D";
+  return "F";
 }
 
-/** The developer group: skills grouped under category sub-headings. */
-function CategoryCard({ group, delay }: { group: SkillGroup; delay: number }) {
-  const categories = group.categories ?? [];
+const STAMP_TILTS = [-5, 4, -3, 6, -4, 3];
+
+function ReportCard({ group, delay }: { group: SkillGroup; delay: number }) {
+  const items = group.items ?? [];
   return (
-    <CardShell title={group.title} delay={delay}>
-      <div className="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {categories.map((category) => (
-          <div key={category.name}>
-            <h4 className="mb-3 text-xs font-bold uppercase tracking-widest opacity-50">
-              {category.name}
-            </h4>
-            <div>
-              {category.items.map((skill) => (
-                <SkillDots key={skill.name} skill={skill} />
-              ))}
-            </div>
-          </div>
+    <Reveal delay={delay}>
+      <h3 className="mb-6 text-2xl font-bold tracking-tight md:text-3xl">
+        {group.title}
+      </h3>
+      <ul>
+        {items.map((skill, i) => (
+          <li key={skill.name} className="group flex items-center gap-3 py-3">
+            <span className="text-lg font-light leading-snug">
+              {skill.name}
+            </span>
+            <span
+              aria-hidden="true"
+              className="mb-1 min-w-6 flex-1 self-end border-b-2 border-dotted border-foreground/30"
+            />
+            <span
+              style={{ transform: `rotate(${STAMP_TILTS[i % STAMP_TILTS.length]}deg)` }}
+              className="shrink-0"
+            >
+              <span
+                aria-label={`Grade ${gradeFor(skill.level)}`}
+                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-foreground text-lg font-bold transition-transform duration-200 ease-out group-hover:scale-110 group-hover:rotate-6"
+              >
+                {gradeFor(skill.level)}
+              </span>
+            </span>
+          </li>
         ))}
-      </div>
-    </CardShell>
+      </ul>
+    </Reveal>
   );
 }

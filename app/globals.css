@@ -204,19 +204,6 @@ body.party-mode {
   animation: toastIn 0.3s ease-out;
 }
 
-@keyframes dotPop {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-5px);
-  }
-}
-.skill-row:hover .skill-dot {
-  animation: dotPop 0.45s ease both;
-}
-
 /* ---- Reduced motion: kill the always-running loops ---- */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
@@ -225,8 +212,7 @@ body.party-mode {
   .click-ripple,
   .party-emoji,
   body.party-mode,
-  .logo-spin,
-  .skill-row:hover .skill-dot {
+  .logo-spin {
     animation: none;
   }
   html {

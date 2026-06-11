@@ -36,7 +36,7 @@ The page is composed from small, focused components in [`components/`](./compone
 | `section-heading` | Numbered editorial heading ("01 / The journey") |
 | `experience-timeline` | **Client** — timeline whose spine draws itself as you scroll |
 | `projects` → `project-item` | Inverted black section; ghost index numbers, underline-wipe + arrow |
-| `skills-section` → `skill-dots` / `tilt-card` | **Client** — 3D-tilting cards with cascading 5-dot skill ratings |
+| `skills-section` | Pill cloud for dev skills (fill = proficiency) + report card with letter grades for the life skills |
 | `site-footer` | Giant "Let's connect" call-to-action + meta line |
 | `reveal` | **Client** — fade/slide children in when they enter the viewport |
 | `icons/arrow-up-right` | The Phosphor arrow icon used on links |
@@ -49,7 +49,8 @@ The page is composed from small, focused components in [`components/`](./compone
 - Scroll progress bar, marquee band (pauses on hover), floating scroll hint,
   pulsing "currently at" dot.
 - The timeline spine draws itself as you scroll; sections fade/slide in.
-- Skill dots cascade in per skill; cards tilt toward the pointer.
+- Dev skill pills lift and invert on hover; report-card grades sit at a
+  stamped tilt and pop when you hover their row.
 - All of it respects `prefers-reduced-motion` (loops and animations are
   skipped) and degrades gracefully without JavaScript via a `<noscript>`
   fallback in the layout, so content is never hidden.
