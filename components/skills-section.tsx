@@ -1,23 +1,37 @@
 import type { SkillGroup } from "@/lib/content";
-import { SkillBar } from "./skill-bar";
 import { Reveal } from "./reveal";
+import { SkillDots } from "./skill-dots";
+import { TiltCard } from "./tilt-card";
 
-export function SkillsSection({ group }: { group: SkillGroup }) {
-  return (
-    <section className="mb-12 md:mb-16">
-      <Reveal>
-        <h4 className="mb-6 text-[2rem] font-bold leading-[1.1] lg:text-[3rem]">
+/**
+ * All skill groups as tilting cards: the two short "life" groups side by
+ * side, the developer group full-width with its items in two columns.
+ */
+export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
+  const [adult, social, developer] = groups;
+
+  const card = (group: SkillGroup, delay: number, twoCols = false) => (
+    <Reveal delay={delay} className="h-full">
+      <TiltCard className="h-full">
+        <h3 className="mb-5 text-2xl font-bold tracking-tight md:text-3xl">
           {group.title}
-        </h4>
-      </Reveal>
-      {/* Single column: each skill row spans the full width. */}
-      <div className="grid grid-cols-1 gap-y-4">
-        {group.items.map((skill, i) => (
-          <Reveal key={skill.name} delay={i * 60}>
-            <SkillBar skill={skill} />
-          </Reveal>
-        ))}
-      </div>
-    </section>
+        </h3>
+        <div className={twoCols ? "gap-x-10 md:columns-2" : ""}>
+          {group.items.map((skill) => (
+            <div key={skill.name} className="break-inside-avoid">
+              <SkillDots skill={skill} />
+            </div>
+          ))}
+        </div>
+      </TiltCard>
+    </Reveal>
+  );
+
+  return (
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {card(adult, 0)}
+      {card(social, 120)}
+      <div className="md:col-span-2">{card(developer, 200, true)}</div>
+    </div>
   );
 }

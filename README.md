@@ -19,7 +19,7 @@ content/
     └── *.md                 # order, title, items[] of { name, level }
 ```
 
-Each file uses YAML frontmatter parsed by [`gray-matter`](https://github.com/jonschlinkert/gray-matter) in [`lib/content.ts`](./lib/content.ts). Files are sorted by their `order` field, so to reorder items just change the numbers. To add a project, drop a new `.md` file into `content/projects/`. Skill bars are driven by `level` (0–100).
+Each file uses YAML frontmatter parsed by [`gray-matter`](https://github.com/jonschlinkert/gray-matter) in [`lib/content.ts`](./lib/content.ts). Files are sorted by their `order` field, so to reorder items just change the numbers. To add a project, drop a new `.md` file into `content/projects/`. Skill ratings are driven by `level` (0–100 → 0–5 dots).
 
 ## Components
 
@@ -28,23 +28,30 @@ The page is composed from small, focused components in [`components/`](./compone
 | Component | Responsibility |
 |---|---|
 | `site-header` | The "Jilbert" logo / home link |
-| `hero` | **Client** — drives the typed.js typewriter + entrance fade |
-| `experience-timeline` | Vertical connecting line, dots, period labels + descriptions |
-| `projects` → `project-item` | Numbered project links (hover underline-wipe + arrow + slide) |
-| `skills-section` → `skill-bar` | **Client** — single-column progress bars that fill on scroll-in |
-| `site-footer` | LinkedIn link |
+| `cursor` | **Client** — custom dot + lagging ring cursor, inverts over dark sections |
+| `scroll-progress` | **Client** — thin progress bar along the top of the viewport |
+| `hero` | **Client** — typed.js typewriter, availability badge, scroll hint |
+| `marquee` | Full-bleed black band with endlessly scrolling keywords |
+| `section-heading` | Numbered editorial heading ("01 / The journey") |
+| `experience-timeline` | **Client** — timeline whose spine draws itself as you scroll |
+| `projects` → `project-item` | Inverted black section; ghost index numbers, underline-wipe + arrow |
+| `skills-section` → `skill-dots` / `tilt-card` | **Client** — 3D-tilting cards with cascading 5-dot skill ratings |
+| `site-footer` | Giant "Let's connect" call-to-action + meta line |
 | `reveal` | **Client** — fade/slide children in when they enter the viewport |
-| `icons/arrow-up-right` | The Phosphor arrow icon used on project links |
+| `icons/arrow-up-right` | The Phosphor arrow icon used on links |
 
-`app/page.tsx` is a server component: it loads the markdown at build time and composes these. Only the interactive pieces (`hero`, `skill-bar`, `reveal`) are client components; everything else stays static.
+`app/page.tsx` is a server component: it loads the markdown at build time and composes these. Only the interactive pieces are client components; everything else stays static.
 
 ## Motion & accessibility
 
-- Sections and list items fade/slide in as they scroll into view (`reveal`).
-- Skill bars animate from 0 to their `level` the first time they're visible.
-- All of it respects `prefers-reduced-motion` (animations are skipped) and
-  degrades gracefully without JavaScript via a `<noscript>` fallback in the
-  layout, so content is never hidden.
+- Custom cursor (fine pointers only) that grows over links and inverts on black.
+- Scroll progress bar, marquee band (pauses on hover), floating scroll hint,
+  pulsing "currently at" dot.
+- The timeline spine draws itself as you scroll; sections fade/slide in.
+- Skill dots cascade in per skill; cards tilt toward the pointer.
+- All of it respects `prefers-reduced-motion` (loops and animations are
+  skipped) and degrades gracefully without JavaScript via a `<noscript>`
+  fallback in the layout, so content is never hidden.
 
 ## Develop
 

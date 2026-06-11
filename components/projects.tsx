@@ -1,15 +1,25 @@
 import type { Project } from "@/lib/content";
 import { ProjectItem } from "./project-item";
 import { Reveal } from "./reveal";
+import { SectionHeading } from "./section-heading";
 
+/** Full-bleed black section holding the project list. */
 export function Projects({ projects }: { projects: Project[] }) {
   return (
-    <section className="mb-16 md:mb-24">
-      {projects.map((project, i) => (
-        <Reveal key={project.name} delay={(i % 4) * 80}>
-          <ProjectItem project={project} index={i} />
-        </Reveal>
-      ))}
+    <section
+      id="work"
+      className="relative left-1/2 w-screen -translate-x-1/2 bg-foreground"
+    >
+      <div className="mx-auto max-w-[1256px] px-5 py-16 md:px-8 md:py-24 lg:px-[20%]">
+        <SectionHeading index="02" title="Selected work" inverted />
+        <div>
+          {projects.map((project, i) => (
+            <Reveal key={project.name} delay={(i % 4) * 70}>
+              <ProjectItem project={project} index={i} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

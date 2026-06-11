@@ -33,22 +33,53 @@ export function Hero({ strings }: Props) {
 
   return (
     <section
-      className={`reveal relative mb-12 transition-opacity duration-700 ease-out md:mb-20 ${
+      className={`reveal relative mb-10 flex min-h-[72svh] flex-col justify-center transition-opacity duration-700 ease-out md:mb-14 ${
         mounted ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* Typed text, absolutely positioned over the spacer */}
-      <h2 className={`absolute inset-0 ${HERO_CLASSES}`}>
-        <span ref={el} aria-live="polite" />
-      </h2>
-      {/*
-        Spacer reserves the final height so nothing jumps while typing.
-        It's invisible when JS runs (the typed text shows instead); the
-        <noscript> rule in the layout flips it visible as the fallback.
-      */}
-      <h2 className={`hero-spacer invisible ${HERO_CLASSES}`} aria-hidden="true">
-        {strings[0]}
-      </h2>
+      {/* Availability badge */}
+      <p className="mb-8 flex items-center gap-3 text-sm font-bold uppercase tracking-widest">
+        <span className="relative inline-block h-2.5 w-2.5">
+          <span className="ping-dot absolute inset-0 rounded-full" />
+          <span className="absolute inset-0 rounded-full bg-foreground" />
+        </span>
+        Currently building at BridgeFund — Amsterdam
+      </p>
+
+      <div className="relative">
+        {/* Typed text, absolutely positioned over the spacer */}
+        <h2 className={`absolute inset-0 ${HERO_CLASSES}`}>
+          <span ref={el} aria-live="polite" />
+        </h2>
+        {/*
+          Spacer reserves the final height so nothing jumps while typing.
+          It's invisible when JS runs (the typed text shows instead); the
+          <noscript> rule in the layout flips it visible as the fallback.
+        */}
+        <h2 className={`hero-spacer invisible ${HERO_CLASSES}`} aria-hidden="true">
+          {strings[0]}
+        </h2>
+      </div>
+
+      {/* Scroll hint */}
+      <a
+        href="#journey"
+        aria-label="Scroll to the journey section"
+        className="float-y mt-14 inline-flex w-fit items-center gap-2 text-sm font-bold uppercase tracking-widest"
+      >
+        Scroll
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          aria-hidden="true"
+        >
+          <path d="M12 4v16m0 0l-6-6m6 6l6-6" />
+        </svg>
+      </a>
     </section>
   );
 }
