@@ -16,7 +16,8 @@ content/
 ├── projects/                # selected work (numbered 01–08)
 │   └── *.md                 # order, name, url
 └── skills/                  # the three "Being a…" groups
-    └── *.md                 # order, title, items[] of { name, level }
+    └── *.md                 # order, title, and either items[] of { name, level }
+                             #   or categories[] of { name, items[] } (developer group)
 ```
 
 Each file uses YAML frontmatter parsed by [`gray-matter`](https://github.com/jonschlinkert/gray-matter) in [`lib/content.ts`](./lib/content.ts). Files are sorted by their `order` field, so to reorder items just change the numbers. To add a project, drop a new `.md` file into `content/projects/`. Skill ratings are driven by `level` (0–100 → 0–5 dots).

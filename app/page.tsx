@@ -18,12 +18,13 @@ import { SiteFooter } from "@/components/site-footer";
 
 const MARQUEE_ITEMS = [
   "Frontend Engineer",
-  "Amsterdam",
-  "Vue / Nuxt.js",
+  "TypeScript",
   "React / Next.js",
-  "Shopify",
-  "Headless",
+  "Vue / Nuxt.js",
+  "Design systems",
   "A/B testing",
+  "AI-assisted dev",
+  "Amsterdam",
 ];
 
 /** Constrains children to the offset reading column (Bootstrap-grid homage). */

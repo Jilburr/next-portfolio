@@ -31,10 +31,18 @@ export type Skill = {
   level: number;
 };
 
+export type SkillCategory = {
+  name: string;
+  items: Skill[];
+};
+
 export type SkillGroup = {
   order: number;
   title: string;
-  items: Skill[];
+  /** A flat list of skills... */
+  items?: Skill[];
+  /** ...or skills split into named categories (used by the developer group). */
+  categories?: SkillCategory[];
 };
 
 /** Read every .md file in a content subdirectory, parsed with frontmatter. */
