@@ -20,9 +20,9 @@ export function Hero({ strings }: Props) {
     if (!el.current) return;
     const typed = new Typed(el.current, {
       strings,
-      typeSpeed: 20,
-      backSpeed: 10,
-      backDelay: 1200,
+      typeSpeed: 26,
+      backSpeed: 14,
+      backDelay: 2400,
       startDelay: 250,
       loop: strings.length > 1,
       showCursor: true,
@@ -30,6 +30,9 @@ export function Hero({ strings }: Props) {
     });
     return () => typed.destroy();
   }, [strings]);
+
+  // Reserve height for the longest line so the layout never jumps mid-loop.
+  const spacer = strings.reduce((a, b) => (b.length > a.length ? b : a), "");
 
   return (
     <section
@@ -57,7 +60,7 @@ export function Hero({ strings }: Props) {
           <noscript> rule in the layout flips it visible as the fallback.
         */}
         <h2 className={`hero-spacer invisible ${HERO_CLASSES}`} aria-hidden="true">
-          {strings[0]}
+          {spacer}
         </h2>
       </div>
 

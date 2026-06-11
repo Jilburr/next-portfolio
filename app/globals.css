@@ -123,11 +123,110 @@ body.has-custom-cursor button {
   animation: pingDot 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+/* ---- Easter eggs ---- */
+@keyframes rippleOut {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.6;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+.click-ripple {
+  position: fixed;
+  z-index: 90;
+  width: 70px;
+  height: 70px;
+  border: 2px solid white;
+  border-radius: 9999px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  animation: rippleOut 0.5s ease-out forwards;
+}
+
+@keyframes emojiFall {
+  from {
+    transform: translateY(-8vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+.party-emoji {
+  position: fixed;
+  top: 0;
+  z-index: 95;
+  pointer-events: none;
+  animation: emojiFall linear forwards;
+}
+
+@keyframes hueWobble {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(200deg);
+  }
+}
+body.party-mode {
+  animation: hueWobble 1.6s ease-in-out 2;
+}
+
+@keyframes logoSpin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.15);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+.logo-spin {
+  animation: logoSpin 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes toastIn {
+  from {
+    transform: translate(-50%, 16px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+.egg-toast {
+  animation: toastIn 0.3s ease-out;
+}
+
+@keyframes dotPop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+}
+.skill-row:hover .skill-dot {
+  animation: dotPop 0.45s ease both;
+}
+
 /* ---- Reduced motion: kill the always-running loops ---- */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .float-y,
-  .ping-dot::before {
+  .ping-dot::before,
+  .click-ripple,
+  .party-emoji,
+  body.party-mode,
+  .logo-spin,
+  .skill-row:hover .skill-dot {
     animation: none;
   }
   html {

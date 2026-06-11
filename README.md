@@ -53,6 +53,17 @@ The page is composed from small, focused components in [`components/`](./compone
   skipped) and degrades gracefully without JavaScript via a `<noscript>`
   fallback in the layout, so content is never hidden.
 
+## Easter eggs 🥚
+
+A few are hidden around the site — spoilers ahead:
+
+- **Konami code** (↑↑↓↓←→←→BA) → party mode: emoji rain + a hue wobble
+- **Click the logo** repeatedly → it spins, and keeps count
+- **The coffee line** in the footer is clickable — keep pouring
+- **Open the console** → a note for fellow devs
+- **Switch tabs** → the tab title misses you
+- Every click leaves a small ripple; the hero types more than one truth
+
 ## Develop
 
 ```bash

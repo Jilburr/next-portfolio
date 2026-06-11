@@ -5,6 +5,7 @@ import {
   getSkills,
 } from "@/lib/content";
 import { Cursor } from "@/components/cursor";
+import { EasterEggs } from "@/components/easter-eggs";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
@@ -44,6 +45,7 @@ export default function Home() {
     <div className="mx-auto max-w-[1256px] px-5 py-3 md:px-8 md:py-6">
       <Cursor />
       <ScrollProgress />
+      <EasterEggs />
       <SiteHeader name={intro.shortName} />
 
       <main>

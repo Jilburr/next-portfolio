@@ -1,7 +1,12 @@
-import { ArrowUpRight } from "./icons/arrow-up-right";
-import { Reveal } from "./reveal";
+"use client";
 
-/** Big closing call-to-action plus a slim meta line. */
+import { useRef } from "react";
+import { ArrowUpRight } from "./icons/arrow-up-right";
+import { Magnetic } from "./magnetic";
+import { Reveal } from "./reveal";
+import { toast } from "./easter-eggs";
+
+/** Big closing call-to-action plus a slim meta line (with a coffee egg). */
 export function SiteFooter({
   linkedin,
   name,
@@ -9,6 +14,17 @@ export function SiteFooter({
   linkedin: string;
   name: string;
 }) {
+  const coffees = useRef(0);
+
+  const brew = () => {
+    coffees.current += 1;
+    toast(
+      coffees.current < 3
+        ? `☕ Coffee #${coffees.current} poured`
+        : `☕ ${coffees.current} coffees?! That explains the site.`,
+    );
+  };
+
   return (
     <footer className="pb-10 pt-20 md:pt-28">
       <Reveal>
@@ -25,10 +41,12 @@ export function SiteFooter({
             <span className="hover-underline text-[3rem] font-bold leading-[0.95] tracking-tight md:text-[5.5rem]">
               Let&rsquo;s connect
             </span>
-            <ArrowUpRight
-              size={44}
-              className="transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:translate-x-2"
-            />
+            <Magnetic strength={0.35}>
+              <ArrowUpRight
+                size={44}
+                className="transition-transform duration-300 ease-out group-hover:-translate-y-2 group-hover:translate-x-2"
+              />
+            </Magnetic>
           </span>
         </a>
       </Reveal>
@@ -37,9 +55,13 @@ export function SiteFooter({
         <span>
           © {new Date().getFullYear()} {name} — Amsterdam
         </span>
-        <span className="font-bold uppercase tracking-widest">
+        <button
+          type="button"
+          onClick={brew}
+          className="text-left font-bold uppercase tracking-widest md:text-right"
+        >
           Made with Next.js &amp; too much coffee
-        </span>
+        </button>
       </div>
     </footer>
   );

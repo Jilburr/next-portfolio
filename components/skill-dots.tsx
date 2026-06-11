@@ -38,7 +38,7 @@ export function SkillDots({ skill }: { skill: Skill }) {
   return (
     <div
       ref={ref}
-      className="flex items-center justify-between gap-4 py-1.5"
+      className="skill-row flex items-center justify-between gap-4 py-1.5"
       role="meter"
       aria-valuenow={skill.level}
       aria-valuemin={0}
@@ -52,8 +52,8 @@ export function SkillDots({ skill }: { skill: Skill }) {
         {Array.from({ length: DOTS }, (_, i) => (
           <span
             key={i}
-            style={{ transitionDelay: `${i * 80}ms` }}
-            className={`h-2.5 w-2.5 rounded-full border border-foreground transition-all duration-300 ease-out ${
+            style={{ transitionDelay: `${i * 80}ms`, animationDelay: `${i * 60}ms` }}
+            className={`skill-dot h-2.5 w-2.5 rounded-full border border-foreground transition-all duration-300 ease-out ${
               active && i < filled
                 ? "scale-100 bg-foreground"
                 : active
