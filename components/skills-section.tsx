@@ -8,7 +8,7 @@ import { Reveal } from "./reveal";
  * - The two life groups form a school report card with stamped letter
  *   grades derived from their level.
  */
-export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
+export function SkillsSection({ groups }: Readonly<{ groups: SkillGroup[] }>) {
   const [adult, social, developer] = groups;
 
   return (
@@ -32,24 +32,36 @@ export function SkillsSection({ groups }: { groups: SkillGroup[] }) {
 
 /* ---------------- Being a developer: pill cloud ---------------- */
 
-function Pill({ skill }: { skill: Skill }) {
+const PILL_HOVER_TRANSFORMS = [
+  "hover:-translate-y-1 hover:-rotate-2",
+  "hover:-translate-y-1 hover:rotate-2",
+  "hover:-translate-y-2 hover:-rotate-1",
+  "hover:-translate-y-2 hover:rotate-3",
+  "hover:-translate-y-1 hover:rotate-1",
+  "hover:-translate-y-2 hover:-rotate-3",
+] as const;
+
+function pillHoverTransform(name: string): string {
+  const hash = name.split("").reduce((acc, ch) => acc + (ch.codePointAt(0) ?? 0), 0);
+  return PILL_HOVER_TRANSFORMS[hash % PILL_HOVER_TRANSFORMS.length];
+}
+
+function Pill({ skill }: Readonly<{ skill: Skill }>) {
   const solid = skill.level >= 85;
   const dashed = skill.level < 65;
+  const borderStyle = dashed ? "border-dashed" : "";
+  const variantClass = solid ? "bg-foreground text-background" : borderStyle;
+  const hoverTransform = pillHoverTransform(skill.name);
   return (
     <span
-      data-cursor-grow
-      className={`inline-block cursor-default rounded-full border-2 border-foreground px-4 py-1.5 text-base font-bold transition-all duration-200 hover:-translate-y-1 hover:-rotate-2 md:text-lg ${
-        solid
-          ? "bg-foreground text-background hover:bg-background hover:text-foreground"
-          : `${dashed ? "border-dashed" : ""} hover:bg-foreground hover:text-background`
-      }`}
+      className={`inline-block rounded-full border-2 border-foreground px-4 py-1.5 text-base font-bold transition-all duration-200 md:text-lg ${hoverTransform} ${variantClass}`}
     >
       {skill.name}
     </span>
   );
 }
 
-function DeveloperCloud({ group }: { group: SkillGroup }) {
+function DeveloperCloud({ group }: Readonly<{ group: SkillGroup }>) {
   const categories = group.categories ?? [];
   return (
     <Reveal>
@@ -97,7 +109,7 @@ function gradeFor(level: number): string {
 
 const STAMP_TILTS = [-5, 4, -3, 6, -4, 3];
 
-function ReportCard({ group, delay }: { group: SkillGroup; delay: number }) {
+function ReportCard({ group, delay }: Readonly<{ group: SkillGroup; delay: number }>) {
   const items = group.items ?? [];
   return (
     <Reveal delay={delay}>

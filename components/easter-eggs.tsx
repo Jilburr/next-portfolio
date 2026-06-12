@@ -17,9 +17,9 @@ const KONAMI = [
 
 const PARTY_EMOJIS = ["🐱", "⚡", "💛", "☕", "🚀"];
 
-/** Show a toast from anywhere: window.dispatchEvent(new CustomEvent("egg-toast", { detail: "..." })) */
+/** Show a toast from anywhere: globalThis.dispatchEvent(new CustomEvent("egg-toast", { detail: "..." })) */
 export function toast(message: string) {
-  window.dispatchEvent(new CustomEvent("egg-toast", { detail: message }));
+  globalThis.dispatchEvent(new CustomEvent("egg-toast", { detail: message }));
 }
 
 /**
@@ -41,9 +41,9 @@ export function EasterEggs() {
       clearTimeout(timer);
       timer = setTimeout(() => setMessage(null), 3200);
     };
-    window.addEventListener("egg-toast", onToast);
+    globalThis.addEventListener("egg-toast", onToast);
     return () => {
-      window.removeEventListener("egg-toast", onToast);
+      globalThis.removeEventListener("egg-toast", onToast);
       clearTimeout(timer);
     };
   }, []);
@@ -73,8 +73,8 @@ export function EasterEggs() {
 
   // Click ripples
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = globalThis.matchMedia("(pointer: fine)").matches;
+    const reduce = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || reduce) return;
     const onClick = (e: MouseEvent) => {
       const ripple = document.createElement("span");
@@ -84,8 +84,8 @@ export function EasterEggs() {
       document.body.appendChild(ripple);
       ripple.addEventListener("animationend", () => ripple.remove());
     };
-    window.addEventListener("click", onClick);
-    return () => window.removeEventListener("click", onClick);
+    globalThis.addEventListener("click", onClick);
+    return () => globalThis.removeEventListener("click", onClick);
   }, []);
 
   // Konami code → party mode
@@ -93,28 +93,28 @@ export function EasterEggs() {
     let progress = 0;
     const onKey = (e: KeyboardEvent) => {
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      progress = key === KONAMI[progress] ? progress + 1 : key === KONAMI[0] ? 1 : 0;
+      const nextProgress = key === KONAMI[progress] ? progress + 1 : 0;
+      progress = nextProgress === 0 && key === KONAMI[0] ? 1 : nextProgress;
       if (progress === KONAMI.length) {
         progress = 0;
         throwParty();
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    globalThis.addEventListener("keydown", onKey);
+    return () => globalThis.removeEventListener("keydown", onKey);
   }, []);
 
   return message ? (
-    <div
-      role="status"
-      className="egg-toast fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-full bg-foreground px-6 py-3 text-sm font-bold uppercase tracking-widest text-background shadow-[4px_4px_0_0_rgba(0,0,0,0.25)]"
+    <output
+      className="egg-toast fixed bottom-6 left-1/2 z-110 -translate-x-1/2 rounded-full bg-foreground px-6 py-3 text-sm font-bold uppercase tracking-widest text-background shadow-[4px_4px_0_0_rgba(0,0,0,0.25)]"
     >
       {message}
-    </div>
+    </output>
   ) : null;
 }
 
 function throwParty() {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
   toast("🎉 Konami unlocked. Party mode!");
   if (reduce) return;
 

@@ -10,6 +10,19 @@ const CURSOR_RADIUS = 130;
 const PULSE_SPEED = 420; // px/s the shockwave ring travels
 const PULSE_LIFE = 1.2; // seconds
 
+function hexToRgb(hex: string): [number, number, number] {
+  const n = Number.parseInt(hex.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function readFgRgb(): [number, number, number] {
+  const hex =
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--foreground")
+      .trim() || "#000000";
+  return hexToRgb(hex);
+}
+
 /**
  * Interactive dot field behind the hero: a grid of dots that drifts on a
  * gentle wave, repels from the cursor, and ripples outward when you click.
@@ -23,18 +36,20 @@ export function HeroField() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduce = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = globalThis.matchMedia("(pointer: fine)").matches;
 
     let w = 0;
     let h = 0;
     let dots: Dot[] = [];
+    let fgRgb = readFgRgb();
 
     const build = () => {
+      fgRgb = readFgRgb();
       const rect = canvas.getBoundingClientRect();
       w = rect.width;
       h = rect.height;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -46,7 +61,8 @@ export function HeroField() {
       }
       if (reduce) {
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        const [r, g, b] = fgRgb;
+        ctx.fillStyle = `rgba(${r},${g},${b},0.2)`;
         for (const d of dots) {
           ctx.beginPath();
           ctx.arc(d.bx, d.by, 1.6, 0, Math.PI * 2);
@@ -59,7 +75,14 @@ export function HeroField() {
     const ro = new ResizeObserver(build);
     ro.observe(canvas);
 
-    if (reduce) return () => ro.disconnect();
+    // Rebuild (and refresh color) whenever the theme class on <html> changes.
+    const mo = new MutationObserver(() => {
+      fgRgb = readFgRgb();
+      if (reduce) build();
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    if (reduce) return () => { ro.disconnect(); mo.disconnect(); };
 
     let mx = -9999;
     let my = -9999;
@@ -85,9 +108,9 @@ export function HeroField() {
       }
     };
     if (fine) {
-      window.addEventListener("mousemove", onMove, { passive: true });
+      globalThis.addEventListener("mousemove", onMove, { passive: true });
       document.documentElement.addEventListener("mouseleave", onLeave);
-      window.addEventListener("click", onClick);
+      globalThis.addEventListener("click", onClick);
     }
 
     let t = 0;
@@ -95,6 +118,7 @@ export function HeroField() {
     const tick = (now: number) => {
       t += 0.016;
       ctx.clearRect(0, 0, w, h);
+      const [r, g, b] = fgRgb;
       for (const d of dots) {
         // Idle wave so the field is alive even untouched (and on touch devices)
         let tx = d.bx;
@@ -132,9 +156,9 @@ export function HeroField() {
         d.x += d.vx;
         d.y += d.vy;
 
-        // Displaced dots get bigger and darker
+        // Displaced dots get bigger and more opaque
         const off = Math.hypot(d.x - d.bx, d.y - d.by);
-        ctx.fillStyle = `rgba(0,0,0,${0.16 + Math.min(0.5, off / 60)})`;
+        ctx.fillStyle = `rgba(${r},${g},${b},${0.16 + Math.min(0.5, off / 60)})`;
         ctx.beginPath();
         ctx.arc(d.x, d.y, 1.6 + Math.min(1.4, off / 26), 0, Math.PI * 2);
         ctx.fill();
@@ -149,10 +173,11 @@ export function HeroField() {
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      mo.disconnect();
       if (fine) {
-        window.removeEventListener("mousemove", onMove);
+        globalThis.removeEventListener("mousemove", onMove);
         document.documentElement.removeEventListener("mouseleave", onLeave);
-        window.removeEventListener("click", onClick);
+        globalThis.removeEventListener("click", onClick);
       }
     };
   }, []);
@@ -160,7 +185,6 @@ export function HeroField() {
   return (
     <canvas
       ref={canvasRef}
-      aria-hidden="true"
       className="pointer-events-none absolute inset-0 h-full w-full"
     />
   );

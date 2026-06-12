@@ -18,7 +18,7 @@ type Props = {
  * the layout forces full visibility when JS is unavailable, and reduced-motion
  * users skip the animation entirely.
  */
-export function Reveal({ children, delay = 0, as: Tag = "div", className = "" }: Props) {
+export function Reveal({ children, delay = 0, as: Tag = "div", className = "" }: Readonly<Props>) {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -26,7 +26,7 @@ export function Reveal({ children, delay = 0, as: Tag = "div", className = "" }:
     const el = ref.current;
     if (!el) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || typeof IntersectionObserver === "undefined") {
       setShown(true);
       return;

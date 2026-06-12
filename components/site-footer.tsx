@@ -10,10 +10,10 @@ import { toast } from "./easter-eggs";
 export function SiteFooter({
   linkedin,
   name,
-}: {
+}: Readonly<{
   linkedin: string;
   name: string;
-}) {
+}>) {
   const coffees = useRef(0);
 
   const brew = () => {
@@ -35,7 +35,7 @@ export function SiteFooter({
           className="group block"
         >
           <span className="block text-sm font-bold uppercase tracking-widest opacity-70">
-            Got an idea, a question, or a job that fits?
+            Got an idea, a question or want to deposit some unused tokens?
           </span>
           <span className="mt-3 flex flex-wrap items-center gap-3 md:gap-5">
             <span className="hover-underline text-[3rem] font-bold leading-[0.95] tracking-tight md:text-[5.5rem]">

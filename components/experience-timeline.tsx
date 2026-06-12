@@ -8,7 +8,7 @@ import { Reveal } from "./reveal";
  * Vertical timeline whose spine draws itself as you scroll through the
  * section. The current ("ATM") entry gets a pulsing dot.
  */
-export function ExperienceTimeline({ items }: { items: Experience[] }) {
+export function ExperienceTimeline({ items }: Readonly<{ items: Experience[] }>) {
   const listRef = useRef<HTMLOListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
 
@@ -17,7 +17,7 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
     const line = lineRef.current;
     if (!list || !line) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       line.style.height = "100%";
       return;
     }
@@ -27,8 +27,8 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
       const rect = list.getBoundingClientRect();
       // Start drawing when the list top crosses 80% of the viewport,
       // finish when its bottom reaches the middle.
-      const start = window.innerHeight * 0.8;
-      const end = window.innerHeight * 0.5;
+      const start = globalThis.innerHeight * 0.8;
+      const end = globalThis.innerHeight * 0.5;
       const total = rect.height + (start - end);
       const progress = Math.min(1, Math.max(0, (start - rect.top) / total));
       line.style.height = `${progress * 100}%`;
@@ -38,11 +38,11 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    globalThis.addEventListener("scroll", onScroll, { passive: true });
+    globalThis.addEventListener("resize", onScroll);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      globalThis.removeEventListener("scroll", onScroll);
+      globalThis.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
@@ -72,7 +72,7 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
             {/* Dot on the line */}
             <span
               aria-hidden="true"
-              className="absolute -left-[7px] top-1 inline-block h-3.5 w-3.5"
+              className="absolute left-[-7px] top-1 inline-block h-3.5 w-3.5"
             >
               {current ? <span className="ping-dot absolute inset-0 rounded-full" /> : null}
               <span className="absolute inset-0 rounded-full border-2 border-foreground bg-background transition-colors duration-300 group-hover:bg-foreground" />
@@ -86,9 +86,9 @@ export function ExperienceTimeline({ items }: { items: Experience[] }) {
               </h3>
             ) : null}
             {item.body
-              ? item.body.split(/\n{2,}/).map((paragraph, p) => (
+              ? item.body.split(/\n{2,}/).map((paragraph) => (
                   <p
-                    key={p}
+                    key={paragraph}
                     className="mt-3 max-w-2xl text-lg font-light leading-relaxed first:mt-2"
                   >
                     {paragraph}

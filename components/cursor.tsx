@@ -13,8 +13,8 @@ export function Cursor() {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = globalThis.matchMedia("(pointer: fine)").matches;
+    const reduce = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || reduce) return;
 
     const dot = dotRef.current;
@@ -56,11 +56,11 @@ export function Cursor() {
       ring.style.opacity = "0";
     };
 
-    window.addEventListener("mousemove", onMove, { passive: true });
+    globalThis.addEventListener("mousemove", onMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
+      globalThis.removeEventListener("mousemove", onMove);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       document.body.classList.remove("has-custom-cursor");
     };

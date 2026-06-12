@@ -5,6 +5,11 @@
   --foreground: #000000;
 }
 
+html.dark {
+  --background: #000000;
+  --foreground: #fefc52;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -218,4 +223,24 @@ body.party-mode {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---- Theme switcher: circular reveal from the toggle button ---- */
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(150% at var(--vt-x) var(--vt-y));
+  }
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 0;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 1;
 }

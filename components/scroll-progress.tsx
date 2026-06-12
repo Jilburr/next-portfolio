@@ -11,8 +11,8 @@ export function ScrollProgress() {
     if (!bar) return;
     let raf = 0;
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? window.scrollY / max : 0;
+      const max = document.documentElement.scrollHeight - globalThis.innerHeight;
+      const p = max > 0 ? globalThis.scrollY / max : 0;
       bar.style.transform = `scaleX(${p})`;
       raf = 0;
     };
@@ -20,11 +20,11 @@ export function ScrollProgress() {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    globalThis.addEventListener("scroll", onScroll, { passive: true });
+    globalThis.addEventListener("resize", onScroll);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      globalThis.removeEventListener("scroll", onScroll);
+      globalThis.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
